@@ -53,7 +53,7 @@ class KeeperServer(threading.Thread):
                 message = self.transport.next_request(timeout=0.5)
             except queue.Empty:
                 continue
-            self._handle(message)
+            self._handle_message(message)
 
     def wait_ready(self, timeout: float = 60) -> None:
         if not self._ready.wait(timeout):
@@ -61,7 +61,7 @@ class KeeperServer(threading.Thread):
         if self._error is not None:
             raise self._error
 
-    def _handle(self, message: dict) -> None:
+    def _handle_message(self, message: dict) -> None:
         op = message.get('op')
         request_id = message.get('id')
         try:
